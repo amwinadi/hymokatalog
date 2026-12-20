@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hymo Official — Katalog Desain. 1 Desain 1 Customer. Free ubah ukuran, free tambah nama brand, dan menerima desain custom." />
+  <meta name="theme-color" content="#281710" />
+  <title>Desain Hymo — Katalog Desain</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <!-- ================= TOP NAVBAR (CLEAN HORIZONTAL BAR) ================= -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand-lockup" aria-label="Desain Hymo">
+          <div class="logo-frame">
+            <img
+              src="assets/images/logo-hymo.png"
+              alt="Logo Hymo"
+              class="brand-logo"
+              id="brandLogo"
+              width="34"
+              height="34"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="logo-fallback" aria-hidden="true">H</span>
+          </div>
+          <span class="brand-wordmark">DESAIN HYMO</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Kategori produk" id="headerNav">
+          <button type="button" class="nav-link is-active" data-category="Segiempat">Segiempat</button>
+          <button type="button" class="nav-link" data-category="Pashmina">Pashmina</button>
+        </nav>
+
+        <div class="header-actions" aria-label="Kontak cepat Hymo">
+          <a
+            href="https://wa.me/6281227370827?text=Halo%20Hymo%2C%20saya%20mau%20tanya-tanya%20tentang%20katalog%20desain%20hijabnya%20ya."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-action"
+            id="linkWhatsApp"
+            aria-label="WhatsApp Hymo"
+            title="WhatsApp Hymo"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.2a9.8 9.8 0 0 0-8.46 14.74L2.2 21.8l5.02-1.31A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.98.78.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.45-6.06c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-1.96-1.2 7.36 7.36 0 0 1-1.35-1.69c-.14-.24-.01-.37.1-.49.11-.11.25-.28.37-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.43-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.6 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28Z" />
+            </svg>
+          </a>
+
+          <a
+            href="https://tiktok.com/@hymo.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-action"
+            id="linkTikTok"
+            aria-label="TikTok @hymo.id"
+            title="TikTok @hymo.id"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.32 6.66a4.83 4.83 0 0 1-3.05-1.08A4.84 4.84 0 0 1 14.5 2h-3.16v13.2a2.88 2.88 0 1 1-2.88-2.88c.28 0 .55.04.8.12V9.23a6.04 6.04 0 1 0 5.24 5.98V8.42a7.96 7.96 0 0 0 4.82 1.62V6.66Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= MAIN CATALOG ================= -->
+    <main class="catalog-main">
+      <div class="container">
+        <!-- Breadcrumb & Title Block -->
+        <section class="page-head">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span>Katalog</span>
+            <span class="crumb-sep">/</span>
+            <strong id="breadcrumbCategory">Segiempat</strong>
+          </nav>
+
+          <div class="page-title-row">
+            <h1 class="page-title" id="pageTitle">Segiempat</h1>
+            <p class="page-tagline">1 Desain 1 Customer</p>
+          </div>
+
+          <!-- Toolbar: Category Switcher (mobile) + Sort Select + Product Count -->
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <label class="sort-wrap" for="sortSelect">
+                <span class="sort-label">Urutkan:</span>
+                <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
+                  <option value="featured">Terbaru</option>
+                  <option value="price-asc">Harga Terendah</option>
+                  <option value="price-desc">Harga Tertinggi</option>
+                  <option value="name-asc">Nama A–Z</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="mobile-category-pills" role="tablist" aria-label="Pilih kategori" id="filterTabs">
+                <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-category="Segiempat">
+                  Segiempat
+                </button>
+                <button type="button" class="filter-tab" role="tab" aria-selected="false" data-category="Pashmina">
+                  Pashmina
+                </button>
+              </div>
+              <span class="product-count" id="productCount" aria-live="polite">6 Produk</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product Grid (2 col mobile, 3 col tablet, 4 col desktop) -->
+        <section class="product-grid" id="productGrid" aria-label="Daftar desain katalog Hymo">
+          <!-- Dirender dinamis dari script.js -->
+        </section>
+
+        <!-- Clean Pagination (< 1 2 >) -->
+        <nav class="pagination" id="pagination" aria-label="Navigasi halaman katalog" hidden>
+          <p class="pagination-info" id="paginationInfo"></p>
+          <div class="pagination-controls" id="paginationControls"></div>
+        </nav>
+      </div>
+    </main>
+
+    <!-- ================= MULTI-COLUMN FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-lockup">
+            <span class="footer-monogram" aria-hidden="true">H</span>
+            <span class="footer-wordmark">DESAIN HYMO</span>
+          </div>
+          <p class="footer-sub">1 Desain 1 Customer</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Layanan</h2>
+          <ul class="footer-list">
+            <li>Free ubah ukuran</li>
+            <li>Free tambah nama brand</li>
+            <li>Menerima desain custom</li>
+            <li>Desain sesuai keinginan kamu</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Kontak</h2>
+          <a
+            href="https://wa.me/6281227370827?text=Halo%20Hymo%2C%20saya%20mau%20tanya-tanya%20tentang%20katalog%20desain%20hijabnya%20ya."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            id="footerWaNumber"
+          >
+            WhatsApp: 0812 2737 0827
+          </a>
+          <a
+            href="https://tiktok.com/@hymo.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            id="footerTikTok"
+          >
+            TikTok: @hymo.id
+          </a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 Hymo Official</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= MODAL DETAIL PRODUK ================= -->
+  <div
+    class="modal-backdrop"
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Tutup detail produk">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z" />
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <div class="modal-main-stage">
+          <img id="modalImage" src="" alt="" class="modal-image" />
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-series-label" id="modalSeries"></p>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+
+        <p class="modal-description" id="modalDescription"></p>
+
+        <dl class="spec-list" aria-label="Spesifikasi produk">
+          <div class="spec-item">
+            <dt>Kategori</dt>
+            <dd id="modalCategory"></dd>
+          </div>
+          <div class="spec-item">
+            <dt>Ukuran</dt>
+            <dd id="modalSize"></dd>
+          </div>
+          <div class="spec-item">
+            <dt>Finishing</dt>
+            <dd id="modalFinishing"></dd>
+          </div>
+          <div class="spec-item">
+            <dt>Nuansa</dt>
+            <dd id="modalColor"></dd>
+          </div>
+        </dl>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa-modal"
+          id="modalWaBtn"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.2a9.8 9.8 0 0 0-8.46 14.74L2.2 21.8l5.02-1.31A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-2.98.78.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.45-6.06c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.78.96-.14.16-.28.18-.53.06a6.65 6.65 0 0 1-1.96-1.2 7.36 7.36 0 0 1-1.35-1.69c-.14-.24-.01-.37.1-.49.11-.11.25-.28.37-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.43-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.71 2.61 4.14 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.6 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28Z" />
+          </svg>
+          <span>Pesan WA Sekarang</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
