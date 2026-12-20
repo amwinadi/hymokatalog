@@ -1,0 +1,1010 @@
+/* =========================================================
+   Hymo Official — Katalog Desain
+   Layout: Minimal Boutique Grid (Terinspirasi MARVÉ)
+   Tema Warna: Coklat Tua (Utama) & Krem Hangat (Sekunder)
+   ========================================================= */
+
+:root {
+  /* Palet Utama: Coklat Tua Dominan & Krem */
+  --brown-deep: #25150E;
+  --brown-primary: #341F15;
+  --brown-surface: #3F271B;
+  --brown-soft: #6D5040;
+  --cream-light: #FAF4EB;
+  --cream-main: #F1E6D6;
+  --cream-panel: #ECE0CE;
+  --cream-muted: #CDBB9F;
+  --border-cream: rgba(241, 230, 214, 0.14);
+  --border-cream-strong: rgba(241, 230, 214, 0.28);
+  --border-brown: rgba(52, 31, 21, 0.12);
+
+  /* Tipografi */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radius & Bayangan */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-card: 0 6px 20px rgba(15, 7, 3, 0.24);
+  --shadow-card-hover: 0 14px 32px rgba(12, 5, 2, 0.36);
+  --shadow-modal: 0 28px 70px rgba(10, 4, 2, 0.6);
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ================= RESET ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--brown-deep);
+  color: var(--cream-light);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cream-main);
+  outline-offset: 2px;
+}
+
+/* ================= SHELL & CONTAINER ================= */
+.site-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(90% 45% at 50% 0%, #442A1E 0%, #341F15 55%, #25150E 100%);
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+/* ================= TOP NAVBAR ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: rgba(37, 21, 14, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-cream);
+}
+
+.header-inner {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.logo-frame {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cream-light);
+  border: 1px solid var(--border-cream-strong);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logo-fallback {
+  display: none;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown-primary);
+}
+
+.logo-frame.is-fallback .brand-logo {
+  display: none;
+}
+
+.logo-frame.is-fallback .logo-fallback {
+  display: block;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cream-light);
+  white-space: nowrap;
+}
+
+/* Center nav links (visible on tablet/desktop) */
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--cream-muted);
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--cream-light);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s var(--ease-smooth);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--cream-light);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Right icon links (WhatsApp & TikTok) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-action {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-cream-strong);
+  background-color: rgba(241, 230, 214, 0.08);
+  color: var(--cream-light);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.icon-action .icon {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.icon-action:hover,
+.icon-action:focus-visible {
+  background-color: var(--cream-main);
+  color: var(--brown-deep);
+  transform: translateY(-1px);
+}
+
+/* ================= PAGE HEAD & TOOLBAR ================= */
+.catalog-main {
+  flex: 1;
+  padding-bottom: 52px;
+}
+
+.page-head {
+  padding-top: 22px;
+  padding-bottom: 18px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--cream-muted);
+  margin-bottom: 6px;
+}
+
+.crumb-sep {
+  opacity: 0.5;
+}
+
+.breadcrumb strong {
+  color: var(--cream-light);
+  font-weight: 500;
+}
+
+.page-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 5vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--cream-light);
+}
+
+.page-tagline {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+}
+
+/* Toolbar (Sort dropdown + category pills + product count) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-cream);
+  border-bottom: 1px solid var(--border-cream);
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar-right {
+  flex-wrap: wrap;
+}
+
+.sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+
+.sort-select {
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-cream-strong);
+  background-color: var(--brown-deep);
+  color: var(--cream-light);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sort-select:hover {
+  border-color: var(--cream-main);
+}
+
+/* Category Pills (shown on mobile; desktop uses top nav) */
+.mobile-category-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-tab {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-cream-strong);
+  background: transparent;
+  color: var(--cream-main);
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-tab:hover {
+  border-color: var(--cream-light);
+  background-color: rgba(241, 230, 214, 0.12);
+}
+
+.filter-tab.is-active {
+  background-color: var(--cream-main);
+  border-color: var(--cream-main);
+  color: var(--brown-deep);
+  font-weight: 700;
+}
+
+.product-count {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--cream-muted);
+  white-space: nowrap;
+}
+
+/* ================= TWO-TONE BOUTIQUE PRODUCT GRID ================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Pashmina Grid: lebar penuh di HP (1 kolom) & 2 kolom di tablet/desktop agar proporsi 180×70 cm jelas */
+.product-grid--pashmina {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background-color: var(--cream-light);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.28s var(--ease-smooth),
+              box-shadow 0.28s var(--ease-smooth);
+  animation: fadeUp 0.34s var(--ease-smooth) both;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top Image Stage — Segiempat 110×110 cm (1:1) */
+.product-image-btn {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  background-color: var(--cream-light);
+  overflow: hidden;
+}
+
+/* Top Image Stage — Pashmina 180×70 cm (18:7 horizontal) */
+.product-image-btn--pashmina {
+  aspect-ratio: 180 / 70;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.52s var(--ease-smooth);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.04);
+}
+
+/* Bottom Warm Cream Panel (Two-Tone MARVÉ Style!) */
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 11px 12px 12px;
+  background-color: var(--cream-panel);
+  color: var(--brown-deep);
+}
+
+.product-category {
+  margin: 0 0 2px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--brown-soft);
+  letter-spacing: 0.02em;
+}
+
+.product-title-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  width: 100%;
+}
+
+.product-title {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--brown-deep);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-title-btn:hover .product-title {
+  color: var(--brown-soft);
+}
+
+.product-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.product-price {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact WhatsApp Order Icon Button (like MARVÉ bag button) */
+.btn-wa-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(52, 31, 21, 0.22);
+  background-color: var(--cream-light);
+  color: var(--brown-primary);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.btn-wa-icon .icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.btn-wa-icon:hover,
+.btn-wa-icon:focus-visible {
+  background-color: var(--brown-primary);
+  border-color: var(--brown-primary);
+  color: var(--cream-light);
+  transform: scale(1.05);
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 46px 20px;
+  text-align: center;
+  border: 1px dashed var(--border-cream-strong);
+  border-radius: var(--radius-md);
+  color: var(--cream-muted);
+}
+
+/* ================= MINIMAL PAGINATION (< 1 2 >) ================= */
+.pagination {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagination[hidden] {
+  display: none;
+}
+
+.pagination-info {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--cream-muted);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-cream);
+  background-color: transparent;
+  color: var(--cream-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--cream-main);
+  background-color: rgba(241, 230, 214, 0.12);
+}
+
+.page-btn.is-active {
+  background-color: var(--cream-main);
+  border-color: var(--cream-main);
+  color: var(--brown-deep);
+}
+
+.page-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+/* ================= MULTI-COLUMN FOOTER ================= */
+.site-footer {
+  background-color: #20120B;
+  border-top: 1px solid var(--border-cream);
+  padding: 34px 0 22px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.footer-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.footer-monogram {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-cream-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream-light);
+}
+
+.footer-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cream-light);
+}
+
+.footer-sub {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.footer-heading {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream-light);
+}
+
+.footer-text,
+.footer-link {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cream-muted);
+}
+
+.footer-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--cream-muted);
+}
+
+.footer-link:hover {
+  color: var(--cream-light);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-cream);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(241, 230, 214, 0.58);
+}
+
+/* ================= MODAL DETAIL PRODUK ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px;
+  background-color: rgba(15, 7, 3, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 0.24s var(--ease-smooth);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background-color: var(--cream-light);
+  color: var(--brown-deep);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.28s var(--ease-smooth);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border-brown);
+  border-radius: 50%;
+  background-color: rgba(250, 244, 235, 0.94);
+  color: var(--brown-primary);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.modal-close:hover {
+  background-color: var(--cream-panel);
+  transform: rotate(90deg);
+}
+
+.modal-media {
+  background-color: var(--cream-light);
+  padding: 12px 12px 0;
+}
+
+.modal-main-stage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 46dvh;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--cream-panel);
+}
+
+.modal-main-stage--pashmina {
+  aspect-ratio: 180 / 70;
+  max-height: none;
+}
+
+.modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-body {
+  padding: 18px 18px 20px;
+}
+
+.modal-series-label {
+  margin: 0 0 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+.modal-title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--brown-deep);
+}
+
+.modal-price {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brown-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-description {
+  margin: 0 0 14px;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--brown-soft);
+}
+
+.spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 16px;
+}
+
+.spec-item {
+  padding: 8px 10px;
+  background-color: var(--cream-panel);
+  border: 1px solid var(--border-brown);
+  border-radius: var(--radius-xs);
+}
+
+.spec-item dt {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+  margin-bottom: 1px;
+}
+
+.spec-item dd {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+}
+
+.btn-wa-modal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brown-primary);
+  background-color: var(--brown-primary);
+  color: var(--cream-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.btn-wa-modal .icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.btn-wa-modal:hover {
+  background-color: var(--brown-deep);
+}
+
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .header-nav {
+    display: flex;
+  }
+
+  .mobile-category-pills {
+    display: none;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .product-grid--pashmina {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .product-body {
+    padding: 13px 14px 14px;
+  }
+
+  .product-title {
+    font-size: 0.94rem;
+  }
+
+  .product-price {
+    font-size: 0.96rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+@media (min-width: 720px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .modal-dialog {
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    overflow: hidden;
+  }
+
+  /* Modal Pashmina: full-width atas agar proporsi 180×70 cm terlihat utuh */
+  .modal-dialog--pashmina {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-dialog--pashmina .modal-media {
+    padding: 18px 18px 0;
+  }
+
+  .modal-media {
+    display: flex;
+    align-items: center;
+    padding: 18px;
+  }
+
+  .modal-main-stage {
+    max-height: none;
+  }
+
+  .modal-body {
+    padding: 28px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .btn-wa-modal {
+    margin-top: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .product-grid--pashmina {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
